@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Results - EduHub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f0f2f5;
+        }
+        .header {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #667eea;
+            color: white;
+        }
+        .grade-A, .grade-A- { color: #2ecc71; font-weight: bold; }
+        .grade-B, .grade-B-, .grade-B+ { color: #27ae60; font-weight: bold; }
+        .grade-C, .grade-C-, .grade-C+ { color: #f39c12; font-weight: bold; }
+        .grade-D, .grade-D-, .grade-D+ { color: #e67e22; font-weight: bold; }
+        .grade-E { color: #e74c3c; font-weight: bold; }
+        .summary {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .nav-links {
+            margin-bottom: 20px;
+        }
+        .nav-links a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 {{ exam.name }} - {{ exam.academic_year }}</h1>
+        <p>{{ student.full_name }} - Grade {{ student.grade.name }}</p>
+    </div>
+    
+    <div class="nav-links">
+        <a href="/">🏠 Dashboard</a>
+        <a href="/exams/">📝 All Exams</a>
+        <a href="/logout/">🚪 Logout</a>
+    </div>
+    
+    <h2>Subject Results</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>Grade</th>
+                <th>Points</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for result in results %}
+            <tr>
+                <td>{{ result.subject.name }}</td>
+                <td>{{ result.marks_obtained }}%</td>
+                <td class="grade-{{ result.grade }}">{{ result.grade }}</td>
+                <td>{{ result.points }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <div class="summary">
+        <h3>Performance Summary</h3>
+        <p>📊 Average Score: {{ average|floatformat:1 }}%</p>
+        <p>⭐ Total Points: {{ total_points }}</p>
+        <p>🏆 Mean Grade: 
+            {% if average >= 80 %}A
+            {% elif average >= 75 %}A-
+            {% elif average >= 70 %}B+
+            {% elif average >= 65 %}B
+            {% elif average >= 60 %}B-
+            {% elif average >= 55 %}C+
+            {% elif average >= 50 %}C
+            {% elif average >= 45 %}C-
+            {% elif average >= 40 %}D+
+            {% elif average >= 35 %}D
+            {% elif average >= 30 %}D-
+            {% else %}E
+            {% endif %}
+        </p>
+    </div>
+</body>
+</html>

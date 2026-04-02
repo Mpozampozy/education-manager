@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <h1>🏫 Education Manager - CBC School Management System</h1>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f0f2f5;
+        }
+        .header {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .welcome {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .menu-card {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .menu-card a {
+            text-decoration: none;
+            color: #4CAF50;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .menu-card a:hover {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏫 Education Manager - School Management System</h1>
+        <p>Kenyan CBC School</p>
+    </div>
+    
+    <div class="welcome">
+        <h2>Welcome, {{ user.username }}!</h2>
+        <p>You have successfully logged in to the system.</p>
+    </div>
+    
+    <div class="menu">
+        <div class="menu-card">
+            <h3>📝 Exam Analysis</h3>
+            <p>View results with CBC grading system</p>
+            <a href="/exams/">View Exams →</a>
+        </div>
+        <div class="menu-card">
+            <h3>👑 Admin Panel</h3>
+            <p>Manage students, teachers, and exams</p>
+            <a href="/admin/">Go to Admin →</a>
+        </div>
+        <div class="menu-card">
+            <h3>🚪 Logout</h3>
+            <p>Exit the system</p>
+            <a href="/logout/">Logout →</a>
+        </div>
+    </div>
+</body>
+</html>
